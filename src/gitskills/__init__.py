@@ -7,6 +7,8 @@ from collections.abc import Sequence
 
 from gitskills.commands.extract_blockchain import add_arguments as add_extract_arguments
 from gitskills.commands.extract_blockchain import run as run_extract_blockchain
+from gitskills.commands.extract_testing import add_arguments as add_extract_testing_arguments
+from gitskills.commands.extract_testing import run as run_extract_testing
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -19,6 +21,13 @@ def build_parser() -> argparse.ArgumentParser:
         description="Filtra skills usando config/termos_dominio.json.",
     )
     add_extract_arguments(extract_parser)
+
+    testing_parser = commands.add_parser(
+        "extract-testing",
+        help="extrai e classifica skills relacionadas a testes",
+        description="Filtra skills usando config/testing_terms.json.",
+    )
+    add_extract_testing_arguments(testing_parser)
     return parser
 
 
@@ -26,6 +35,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "extract-blockchain":
         return run_extract_blockchain(args)
+    if args.command == "extract-testing":
+        return run_extract_testing(args)
     raise AssertionError(f"Comando não tratado: {args.command}")
 
 

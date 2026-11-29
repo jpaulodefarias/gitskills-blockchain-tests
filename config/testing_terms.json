@@ -1,0 +1,197 @@
+{
+    "version": "0.3.0",
+    "flags": [
+        "IGNORECASE",
+        "MULTILINE"
+    ],
+    "groups": [
+        {
+            "id": "R01",
+            "category": "UNIT",
+            "patterns": [
+                "\\bunit[-_\\s]*(?:tests?|testing)\\b",
+                "\\bunit[-_\\s]+test[-_\\s]+(?:cases?|suites?)\\b"
+            ]
+        },
+        {
+            "id": "R02",
+            "category": "INTEGRATION",
+            "patterns": [
+                "\\bintegration[-_\\s]*(?:tests?|testing)\\b",
+                "\\b(?:cross[-_\\s]contract|inter[-_\\s]contract|multi[-_\\s]contract)[-_\\s]+(?:tests?|testing)\\b",
+                "\\b(?:api|service|database)[-_\\s]+integration[-_\\s]+tests?\\b"
+            ]
+        },
+        {
+            "id": "R03",
+            "category": "E2E",
+            "patterns": [
+                "\\be2e\\b",
+                "\\bend[-_\\s]*to[-_\\s]*end\\b",
+                "\\b(?:full|complete)[-_\\s]+(?:user|business|transaction)[-_\\s]+(?:flows?|journeys?|workflows?)\\b"
+            ]
+        },
+        {
+            "id": "R04",
+            "category": "CONTRACT_TESTING",
+            "patterns": [
+                "\\bcontract[-_\\s]+(?:tests?|testing)\\b",
+                "\\bconsumer[-_\\s]*driven[-_\\s]+contracts?\\b",
+                "\\bpact\\b",
+                "\\b(?:api|interface|abi)[-_\\s]+(?:tests?|testing)\\b"
+            ]
+        },
+        {
+            "id": "R05",
+            "category": "OTHER_TEST_TYPES",
+            "patterns": [
+                "\\b(?:ui|gui|acceptance|exploratory|regression|smoke|functional|system|component|security|performance|load|sanity)[-_\\s]+(?:tests?|testing)\\b",
+                "\\b(?:user[-_\\s]+acceptance[-_\\s]+testing|uat)\\b"
+            ]
+        },
+        {
+            "id": "R06",
+            "category": "GENERAL_TESTING",
+            "patterns": [
+                "\\b(?:test|testing|tests|tested|testable)\\b",
+                "\\btest[-_\\s]+(?:cases?|suites?|files?|plans?|scripts?|scenarios?|fixtures?|harness(?:es)?|reports?)\\b",
+                "\\b(?:automated|manual)[-_\\s]+(?:tests?|testing)\\b",
+                "\\btest[-_\\s]+automation\\b",
+                "\\btest[-_\\s]+(?:passes|fails|failures?|results?)\\b"
+            ]
+        },
+        {
+            "id": "R07",
+            "category": "TESTING_APPROACH",
+            "patterns": [
+                "\\b(?:tdd|bdd|atdd|gherkin)\\b",
+                "\\btest[-_\\s]*driven\\b",
+                "\\bbehaviou?r[-_\\s]*driven\\b",
+                "\\bgiven[ /,\\-]+when[ /,\\-]+then\\b",
+                "(?m)^\\s*(?:Given|When|Then|Scenario(?: Outline)?):?\\s+"
+            ]
+        },
+        {
+            "id": "R08",
+            "category": "TEST_ACTION",
+            "patterns": [
+                "\\b(?:write|writing|create|generate|implement|add|run|running|execute|perform|automate|maintain|update|review|fix|debug)[-_\\s]+(?:[\\w-]+\\s+){0,4}(?:tests?|testing)\\b",
+                "\\b(?:tests?|testing)[-_\\s]+(?:must|should|shall|required|mandatory)\\b",
+                "\\b(?:ensure|verify|check)[-_\\s]+(?:that[-_\\s]+)?(?:all[-_\\s]+)?tests?[-_\\s]+pass\\b"
+            ]
+        },
+        {
+            "id": "R09",
+            "category": "ASSERTIONS_AND_ORACLES",
+            "patterns": [
+                "\\bassert(?:ion|ions|s|ed)?\\b",
+                "\\bassert(?:Eq|True|False|Gt|Lt|Ge|Le|Equal|NotEq)\\s*\\(",
+                "\\bexpect\\s*\\(",
+                "\\b(?:expectRevert|expectEmit|assert_eq|assert_ne)\\s*!?\\s*\\(",
+                "\\b(?:expected|actual)[-_\\s]+(?:results?|outputs?|values?|balances?|states?)\\b",
+                "\\b(?:should|must)[-_\\s]+(?:revert|throw|fail|return|emit)\\b",
+                "\\b(?:verify|validate|check|confirm)[-_\\s]+(?:that[-_\\s]+)?"
+            ]
+        },
+        {
+            "id": "R10",
+            "category": "ISOLATION",
+            "patterns": [
+                "\\b(?:mock|mocks|mocked|mocking|stub|stubs|stubbed|spy|spies|fake|fakes)\\b",
+                "\\btest[-_\\s]+doubles?\\b",
+                "\\b(?:isolated|isolate|isolation)\\b",
+                "\\b(?:fixtures?|setUp|tearDown|beforeEach|afterEach)\\b"
+            ]
+        },
+        {
+            "id": "R11",
+            "category": "BLOCKCHAIN_RUNNERS",
+            "patterns": [
+                "\\bforge\\s+(?:test|coverage|snapshot)\\b",
+                "\\b(?:hardhat|anchor|truffle|brownie|ape)\\s+test\\b",
+                "\\b(?:aptos|sui)\\s+move\\s+test\\b",
+                "\\bsolana[-_]program[-_]test\\b",
+                "\\b(?:scarb|snforge|starknet)\\s+test\\b",
+                "\\b(?:forge[-_]std|Test\\.sol|DSTest)\\b"
+            ]
+        },
+        {
+            "id": "R12",
+            "category": "GENERAL_RUNNERS",
+            "patterns": [
+                "\\b(?:pytest|unittest|jest|vitest|mocha|chai|playwright|cypress|selenium|junit|testng|rspec|supertest|robotframework|hypothesis|quickcheck|proptest|fast-check)\\b",
+                "\\b(?:npm|yarn|pnpm|bun)\\s+(?:run\\s+)?test\\b",
+                "\\b(?:cargo|go|dotnet|mvn|gradle)\\s+test\\b",
+                "\\bpython\\s+-m\\s+(?:pytest|unittest)\\b",
+                "\\b(?:describe|it|test)\\s*\\("
+            ]
+        },
+        {
+            "id": "R13",
+            "category": "TESTING_TECHNIQUES",
+            "patterns": [
+                "\\bfuzz(?:ing|er|ed|ers)?\\b",
+                "\\binvariant(?:s)?\\b",
+                "\\bproperty[-_\\s]*based[-_\\s]+(?:tests?|testing)\\b",
+                "\\bmutation[-_\\s]+(?:tests?|testing)\\b",
+                "\\b(?:echidna|medusa)\\b",
+                "\\b(?:boundary[-_\\s]+value|equivalence[-_\\s]+partitioning)\\b",
+                "\\b(?:negative|positive|adversarial)[-_\\s]+(?:tests?|testing)\\b"
+            ]
+        },
+        {
+            "id": "R14",
+            "category": "FORMAL_STATIC_VERIFICATION",
+            "patterns": [
+                "\\b(?:formal[-_\\s]+verification|symbolic[-_\\s]+execution|model[-_\\s]+checking)\\b",
+                "\\b(?:certora|halmos|slither|mythril|smtchecker)\\b",
+                "\\bstatic[-_\\s]+analysis\\b"
+            ]
+        },
+        {
+            "id": "R15",
+            "category": "TEST_ENVIRONMENT",
+            "patterns": [
+                "\\bfork(?:ed)?[-_\\s]+(?:tests?|testing)\\b",
+                "\\bmainnet[-_\\s]+fork(?:ing|s)?\\b",
+                "--fork-url\\b",
+                "\\bfork[-_\\s]*block[-_\\s]*number\\b",
+                "\\b(?:testnet|devnet|anvil|ganache)\\b",
+                "\\blocal[-_\\s]+(?:blockchain|network|validator)\\b",
+                "\\bsolana-test-validator\\b"
+            ]
+        },
+        {
+            "id": "R16",
+            "category": "COVERAGE_AND_METRICS",
+            "patterns": [
+                "\\b(?:test|code|branch|line|statement|function)[-_\\s]+coverage\\b",
+                "\\bcoverage[-_\\s]+reports?\\b",
+                "\\bgas[-_\\s]+(?:snapshots?|reports?|benchmarks?)\\b",
+                "\\b(?:coverage|mutation)[-_\\s]+(?:threshold|score)\\b"
+            ]
+        },
+        {
+            "id": "R17",
+            "category": "TEST_FILES",
+            "patterns": [
+                "\\btest_[\\w-]+\\.py\\b",
+                "\\b[\\w-]+_test\\.(?:py|go|rs)\\b",
+                "\\b[\\w-]+\\.(?:test|spec)\\.(?:js|ts|jsx|tsx|mjs|cjs)\\b",
+                "\\b[\\w-]+\\.t\\.sol\\b",
+                "\\b(?:tests?|__tests__|specs?)/",
+                "#\\[\\s*(?:test|tokio::test)\\s*\\]",
+                "\\bfunction\\s+test[\\w]*\\s*\\("
+            ]
+        },
+        {
+            "id": "R18",
+            "category": "BLOCKCHAIN_BEHAVIOR",
+            "patterns": [
+                "\\b(?:verify|assert|validate|check|confirm)\\b[^\\n.!?]{0,120}\\b(?:balances?|transactions?|events?|state|revert|contracts?|receipts?|signatures?)\\b",
+                "\\b(?:simulate|simulation)\\b[^\\n.!?]{0,100}\\b(?:transactions?|contracts?|calls?)\\b",
+                "\\b(?:wallet|dapp|contract|rpc)[-_\\s]+(?:flows?|interactions?|integration)\\b"
+            ]
+        }
+    ]
+}
